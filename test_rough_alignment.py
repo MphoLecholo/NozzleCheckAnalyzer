@@ -9,11 +9,11 @@ Run:
 """
 
 import os
-import json
 import tempfile
 import base64
 import pytest
 import numpy as np
+from PIL import Image
 
 from RoughAlignmentAnalyzer import (
     interpolate_ref_line,
@@ -505,7 +505,3 @@ class TestConstants:
 
     def test_t_center_within_band(self):
         assert BAND_LO <= T_CENTER_X <= BAND_HI
-
-
-# Need PIL Image for integration tests
-from PIL import Image

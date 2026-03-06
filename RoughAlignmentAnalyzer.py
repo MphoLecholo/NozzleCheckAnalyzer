@@ -192,9 +192,12 @@ def generate_scan_zooms(img, result):
     ys = result["_droplet_ys"]
     if not xs:
         return zooms
-    for key, idx, label in [("top", 0, "Top (nozzle 0)"),
-                             ("center", len(xs) // 2, "Center (nozzle %d)" % (len(xs) // 2)),
-                             ("bottom", -1, "Bottom (nozzle %d)" % (len(xs) - 1))]:
+    positions = [
+        ("top", 0, "Top (nozzle 0)"),
+        ("center", len(xs) // 2, "Center (nozzle %d)" % (len(xs) // 2)),
+        ("bottom", -1, "Bottom (nozzle %d)" % (len(xs) - 1)),
+    ]
+    for key, idx, label in positions:
         b64, x0, y0, x1, y1 = generate_zoom_image(img, xs[idx], ys[idx])
         zooms[key] = {"b64": b64, "label": label,
                       "x": round(xs[idx], 2), "y": ys[idx],
@@ -215,7 +218,7 @@ def analyze_folder(folder_path):
     for cf in glob.glob(os.path.join(folder_path, "*-dataset.csv")):
         try:
             with open(cf, "r", encoding="utf-8") as f:
-                header = f.readline()
+                f.readline()  # skip header
                 data_line = f.readline()
             parts = data_line.split(";")
             if len(parts) > 2 and parts[2].strip():
@@ -252,8 +255,8 @@ def analyze_folder(folder_path):
 # Split into parts to stay within limits
 
 HTML_TEMPLATE = (
-# --- Part 1: Head + CSS ---
-r"""<!DOCTYPE html>
+    # --- Part 1: Head + CSS ---
+    r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -319,8 +322,8 @@ tr:hover td{background:#161b22}
 <div id="results"></div>
 """
 
-# --- Part 2: JavaScript ---
-+ r"""<script>
+    # --- Part 2: JavaScript ---
+    + r"""<script>
 const pathInput = document.getElementById('pathInput');
 pathInput.addEventListener('keydown', e => { if (e.key === 'Enter') runAnalysis(); });
 let lastData = null;
