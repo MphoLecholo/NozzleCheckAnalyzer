@@ -14,7 +14,7 @@ Thank you for your interest in contributing! This guide covers the development s
 ### Clone and Install
 
 ```bash
-git clone https://github.com/mple2709/NozzleCheckAnalyzer.git
+git clone https://github.com/MphoLecholo/NozzleCheckAnalyzer.git
 cd NozzleCheckAnalyzer
 python -m pip install numpy Pillow scipy pytest
 ```
@@ -120,12 +120,12 @@ The GitHub Actions workflow (`.github/workflows/test.yml`) runs automatically on
 
 After pushing, check the status at:
 ```
-https://github.com/mple2709/NozzleCheckAnalyzer/actions
+https://github.com/MphoLecholo/NozzleCheckAnalyzer/actions
 ```
 
 The CI badge in `README_RoughAlignment.md` shows the current status:
 
-![CI](https://github.com/mple2709/NozzleCheckAnalyzer/actions/workflows/test.yml/badge.svg)
+![CI](https://github.com/MphoLecholo/NozzleCheckAnalyzer/actions/workflows/test.yml/badge.svg)
 
 ### Running CI Checks Locally
 

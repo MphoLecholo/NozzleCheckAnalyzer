@@ -1,6 +1,6 @@
 # Rough Alignment Scan Analyzer
 
-![CI](https://github.com/mple2709/NozzleCheckAnalyzer/actions/workflows/test.yml/badge.svg)
+![CI](https://github.com/MphoLecholo/NozzleCheckAnalyzer/actions/workflows/test.yml/badge.svg)
 
 A self-contained Python web app that analyzes rough alignment scan images from KM1024i printhead calibration logs. It detects nozzle droplets, measures offsets from the T-shape reference mark, converts to physical units, and displays results with 500% zoom views — all from a browser UI.
 
